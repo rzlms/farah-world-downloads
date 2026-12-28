@@ -1,9 +1,9 @@
 {
   "package": "com.raafatsaadeh.farahworld",
-  "version_code": 300,
-  "version_name": "0.3.0",
-  "apk_url": "https://github.com/rzlms/farah-world-downloads/releases/download/v0.3.0/Farah-World-Android.apk",
-  "sha256": "3abce7dbb11188b1cb77f1af4f9cd124c3e5a52f60ef3ad8d48e4c34dd90718f",
-  "size_bytes": 97648639,
-  "notes": "إصلاح حركة فرح والضفائر، ست مناطق كبيرة، الحديقة والمزرعة، باص جديد، حركات ومشاعر، بيانو وأصوات المركبات والمياه، دقة 720p وتحكم شفاف."
+  "version_code": 301,
+  "version_name": "0.3.1",
+  "apk_url": "https://github.com/rzlms/farah-world-downloads/releases/download/v0.3.1/Farah-World-Android.apk",
+  "sha256": "08b1c2549cdae0bac4aa0460f61072f1c98888af4e90d492806d9997ffa3664f",
+  "size_bytes": 98686710,
+  "notes": "حيوانات جديدة ومهر للركوب، 29 مبنى، إنارة شوارع وغرف وإشارات مرور، سكان وشرطة، عجلون الجبلية، ثماني رقصات، أصوات محسّنة، خريطة وتحكم دائري سلس."
 }
