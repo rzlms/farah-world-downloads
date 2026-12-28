@@ -4,7 +4,7 @@
 
 ## [تحميل أحدث إصدار APK](https://github.com/rzlms/farah-world-downloads/releases/latest/download/Farah-World-Android.apk)
 
-[تفاصيل أحدث إصدار](https://github.com/rzlms/farah-world-downloads/releases/latest) · Android 7+ · الإصدار 0.2.4
+[تفاصيل أحدث إصدار](https://github.com/rzlms/farah-world-downloads/releases/latest) · Android 7+ · الإصدار 0.2.5
 
 تثبَّت التحديثات فوق النسخة السابقة مع الحفاظ على حفظ اللعبة. لا حاجة إلى تسجيل حساب أو دفع المال. اللعب محلي؛ الاتصال بالإنترنت مخصص للتحقق من التحديثات في القناة الافتراضية. قد توجد مشكلات لأن الإصدار تجريبي.
 
