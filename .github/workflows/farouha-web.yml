@@ -1,0 +1,65 @@
+name: Deploy verified Farouha web
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['.github/workflows/farouha-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: farouha-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Download and verify compiled public web archive
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 5 --max-time 420 'https://github.com/rzlms/farah-world-downloads/releases/download/v0.3.9-preview/Farouha-0.3.9-web.zip' -o web.zip
+          echo '66d2ec705865ca40bb16e0b2cf63d4780c1b0031650bef722128a3149f8b5635  web.zip' | sha256sum --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, zipfile
+          dest = Path('site')
+          with zipfile.ZipFile('web.zip') as archive:
+              names = archive.namelist()
+              assert len(names) == len(set(names)) == 28
+              assert all('/' not in n and '\\' not in n and n not in ('.', '..') for n in names)
+              assert {'index.html', 'asset-integrity-v039.json', '.nojekyll'} <= set(names)
+              archive.extractall(dest)
+          manifest = json.loads((dest / 'asset-integrity-v039.json').read_text())
+          for spec in manifest['assets'].values():
+              full = hashlib.sha256()
+              length = 0
+              for part in spec['parts']:
+                  data = (dest / part['file']).read_bytes()
+                  assert len(data) == part['bytes']
+                  assert hashlib.sha256(data).hexdigest() == part['sha256']
+                  full.update(data)
+                  length += len(data)
+              assert full.hexdigest() == spec['sha256'] and length == spec['length']
+          assert hashlib.sha256((dest/'index-v039.js').read_bytes()).hexdigest() == manifest['engine_js_sha256']
+          print('Verified full archive, all binary pieces, and JS engine.')
+          PY
+      - name: Upload verified web site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          include-hidden-files: true
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified web site
+        id: deployment
+        uses: actions/deploy-pages@v4
