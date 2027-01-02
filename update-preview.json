@@ -1,9 +1,9 @@
 {
   "package": "com.raafatsaadeh.farahworld.preview",
-  "version_code": 309,
-  "version_name": "0.3.9-preview",
-  "apk_url": "https://github.com/rzlms/farah-world-downloads/releases/download/v0.3.9-preview/Farouha-0.3.9-preview.apk",
-  "sha256": "5a8f6e8042f4d34e45690147e89c55c82a3a1193bc63dee4ac25ecb62cb261ca",
-  "size_bytes": 297559441,
-  "notes": "39 مغامرة، قصران وأربع خرائط، متجر مصور، ألعاب وأثاث وأزياء وسيارات وطائرات، اختيار جودة الرسومات."
+  "version_code": 310,
+  "version_name": "0.3.10-preview",
+  "apk_url": "https://github.com/rzlms/farah-world-downloads/releases/download/v0.3.10-preview/Farouha-0.3.10-preview.apk",
+  "sha256": "e6a6ece20cf51dde52aa431cb85e875bf77a2050f9e7598062a2a6a8707c411d",
+  "size_bytes": 399188717,
+  "notes": "الشخصيات الثلاث الجديدة فقط، الملابس الحديثة، خريطة مصوّرة، حركة وتفاعل طبيعيان، استعادة المجسمات الأصلية، نوافذ مصوّرة وتحديث داخل اللعبة."
 }
